@@ -302,6 +302,123 @@ def course_demo(portfolio):
                 branches=sorted(unique_branches), immutable_order=order,
                 steps=merged, flag=flags, has_report="REPORT" in queue)
 
+def course_coverage_lab(portfolio):
+    """Run every remaining PBI technique on an isolated training example."""
+    # Part 1: construct every data type listed on slide 23.
+    manifest = portfolio.export_csv().encode("utf-8")
+    editable_manifest = bytearray(manifest)
+    manifest_header = memoryview(editable_manifest)
+    route_count = int(len(portfolio))
+    fuel_price = float("0.91")
+    coordinate = complex(3, 4)  # illustrative Cartesian hub offset
+    branch_names = set(route.branch for route in portfolio)
+    data_examples = {
+        "str": str("CRIMSON"), "int": route_count,
+        "float": fuel_price, "complex": coordinate,
+        "list": list(branch_names), "tuple": tuple(BRANCHES),
+        "range": range(1, 5), "dict": {"routes": route_count},
+        "set": branch_names, "frozenset": frozenset(SERVICES),
+        "bool": bool(route_count), "bytes": manifest,
+        "bytearray": editable_manifest, "memoryview": manifest_header,
+        "NoneType": None,
+    }
+    types = {key: type(value).__name__
+             for key, value in data_examples.items()}
+    # Part 2: arithmetic, comparison, Boolean and bit masks.
+    a, b = 15, 4
+    arithmetic = (a+b, a-b, a*b, a/b, a%b, a//b, a**2)
+    comparisons = (a == b, a != b, a > b, a < b, a >= b, a <= b)
+    logical = (a > b and b > 0, a < b or b > 0, not a == b)
+    flags = (LOSS | MARGIN_RISK, (LOSS | MARGIN_RISK) & LOSS)
+    # Part 3: adapted course exercises; illustrative training assumptions.
+    contribution = 10*5 + 5*8
+    handling_cost = 15*10
+    spend = 150.0
+    if spend < 50:
+        discount = 0
+    elif spend < 100:
+        discount = .05
+    elif spend < 200:
+        discount = .10
+    else:
+        discount = .15
+    final_invoice = spend * (1-discount)
+    scores = [95, 86, 92]  # sample route service scores in percent
+    performance = []
+    for score in scores:
+        if score >= 90:
+            performance.append("Pass")
+        else:
+            performance.append("Review")
+    average_score = sum(scores) / len(scores)
+    delta = 0
+    if delta > 0:
+        direction = "Increase"
+    elif delta < 0:
+        direction = "Decrease"
+    else:
+        direction = "Unchanged"
+    day = "Friday"  # assumed training schedule: Fri/Sat off
+    if day in ("Friday", "Saturday"):
+        calendar = "Weekend"
+    elif day in ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"):
+        calendar = "Workday"
+    else:
+        calendar = "Invalid day"
+    # Part 4: list operations, including repetition and stepped slicing.
+    queue = ["CR-101", "CR-102", "CR-103", "CR-104"]
+    first, third = queue[0], queue[2]
+    stepped, reverse = queue[::2], queue[::-1]
+    copied = queue[:]
+    copied[1:3] = ["QA", "QA"]
+    copied.append("REPORT")
+    copied.extend(["EXPORT", "ARCHIVE"])
+    copied.remove("QA")
+    popped = copied.pop(1)
+    joined = copied + ["DONE"] * 2
+    ordered = sorted([10, "2", 1], key=str)
+    # Part 5: dictionary manipulation, for/while, skip and stop.
+    record = {"route": first, "priority": "Normal", "temp": True}
+    record["priority"] = "High"
+    record["status"] = "Ready"
+    del record["temp"]
+    dictionary_keys = [key for key in record]
+    slots = []
+    for slot in range(1, 15, 3):
+        if slot == 4:
+            continue
+        if slot == 13:
+            break
+        slots.append(slot)
+    parity = []
+    index = 1
+    while index <= 5:
+        parity.append("Even" if index % 2 == 0 else "Odd")
+        index += 1
+    matrix = []
+    for route in range(1, 3):
+        for crates in range(1, 4):
+            matrix.append(route * crates)
+    label_chars = [letter for letter in "CR"]
+    return {
+        "types": types, "manifest_ok": bytes(manifest_header) == manifest,
+        "manifest_header": manifest.splitlines()[0].decode("utf-8"),
+        "hub_offset": abs(coordinate), "casts": (int(2.8), float(2)),
+        "arithmetic": arithmetic, "comparisons": comparisons,
+        "logical": logical, "flags": flags, "contribution": contribution,
+        "handling_cost": handling_cost, "discount": discount,
+        "final_invoice": final_invoice, "performance": performance,
+        "average_score": average_score, "direction": direction,
+        "calendar": calendar, "first_third": (first, third),
+        "stepped": stepped, "reverse": reverse, "popped": popped,
+        "joined": joined, "membership": "REPORT" in joined,
+        "ordered": ordered, "dictionary": record,
+        "dictionary_keys": dictionary_keys, "removed": "temp" not in record,
+        "slots": slots, "parity": parity, "matrix": matrix,
+        "label_chars": label_chars,
+    }
+
+
 def console_menu():
     portfolio = RoutePortfolio(sample_records())
     while True:

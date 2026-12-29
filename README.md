@@ -8,6 +8,9 @@ Distribution profitability and decision intelligence: a Python object-oriented p
 - Download and extract CrimsonRoute_Python_App.zip to run the full local Python application and its tests.
 - The public dashboard uses a browser calculation layer; the local application and notebook use the Python engine.
 
+## Course coverage and verification
+The complete PBI Parts 1–5 course lab includes all 15 listed data types, arithmetic and comparison operators, binary data, lists, dictionaries, conditional business exercises, loops, and console input. The notebook contains 16 executed code cells with saved local Python outputs; all 22 tests passed. Colab can reproduce them after sign-in. Interactive widget controls depend on the runtime.
+
 ## Run locally
 Extract the Python application, open a terminal in its CrimsonRoute directory, and run:
 ```bash
